@@ -123,7 +123,7 @@ tr.det td{background:#F6F4EE;padding:0}
 
   <section class="conv" id="conversor">
     <h2>Converter link em link de afiliado <b>MSI</b></h2>
-    <p class="d">Cole o link de qualquer produto ou lista do Mercado Livre e toque em Converter. O link sai com o nosso código de afiliado, pronto para mandar.</p>
+    <p class="d">Cole o link de qualquer produto ou lista do Mercado Livre, inclusive link curto (meli.la ou do app), e toque em Converter. O link sai com o nosso código de afiliado, pronto para mandar.</p>
     <div class="row">
       <input id="cv-in" type="url" inputmode="url" autocomplete="off" placeholder="Cole aqui o link do Mercado Livre">
       <button id="cv-go" type="button">Converter</button>
@@ -413,23 +413,48 @@ tr.det td{background:#F6F4EE;padding:0}
   var $ = function (id) { return document.getElementById(id); };
   var inp = $('cv-in'), out = $('cv-out'), lnk = $('cv-lnk'), msg = $('cv-msg'), abrir = $('cv-open');
   function aviso(t, erro) { msg.textContent = t || ''; msg.className = 'msg' + (erro ? ' e' : ''); }
-  function converter() {
-    out.classList.remove('on');
-    var bruto = (inp.value || '').trim();
-    var m = bruto.match(/https?:\/\/\S+/i);
-    if (!m) { aviso('Cole um link que comece com https://', true); return; }
-    var u;
-    try { u = new URL(m[0]); } catch (e) { aviso('Esse link não parece válido. Confira e cole de novo.', true); return; }
-    var host = u.hostname.toLowerCase();
-    if (host === 'meli.la') { aviso('Esse já é um link curto de afiliado (meli.la). Para converter, abra o produto e copie o endereço completo da página.', true); return; }
-    if (!/(^|\.)mercadoli(vre|bre)\.com(\.br)?$/.test(host)) { aviso('Esse link não é do Mercado Livre. Cole um link de produto ou de lista do Mercado Livre.', true); return; }
-    if (/^\/sec\//.test(u.pathname) || host === 'mercadolivre.com') { aviso('Esse é um link curto do app. Abra no navegador e copie o endereço completo da página do produto.', true); return; }
+  var RESOLVER = 'https://gltxisnlyclsabtuhtjv.supabase.co/functions/v1/resolver-link';
+  var CHAVE = 'sb_publishable_b3aJ012Vei4qeVbwjvAnPQ_AuKgzCHA';
+  var ocupado = false;
+  function montar(u) {
     var limpo = new URL(u.origin + u.pathname);
     MANTER.forEach(function (k) { if (u.searchParams.get(k)) limpo.searchParams.set(k, u.searchParams.get(k)); });
     limpo.searchParams.set('matt_word', WORD);
     limpo.searchParams.set('matt_tool', TOOL);
     var final = limpo.toString();
     lnk.textContent = final; abrir.href = final; out.classList.add('on');
+  }
+  function procurar(curto) {
+    if (ocupado) return;
+    ocupado = true; $('cv-go').disabled = true;
+    aviso('Abrindo o link curto e procurando o produto…');
+    fetch(RESOLVER, {method: 'POST', headers: {'content-type': 'application/json', apikey: CHAVE}, body: JSON.stringify({url: curto})})
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok && j.produto) { montar(new URL(j.produto)); aviso('Pronto! Achamos o produto e o link já está com o nosso código de afiliado.'); return; }
+        var e = j && j.erro;
+        if (e === 'produto_nao_encontrado') aviso('Abrimos o link, mas ele não leva a um produto (pode ser uma loja, um perfil ou uma lista). O que fazer: abra o link no navegador, entre na página do produto e cole aqui o endereço dela.', true);
+        else if (e === 'saiu_do_mercado_livre' || e === 'nao_e_mercado_livre') aviso('Esse link leva para fora do Mercado Livre, então não dá para converter. Cole um link do Mercado Livre.', true);
+        else aviso('Não conseguimos abrir esse link agora: o Mercado Livre não respondeu. O que fazer: tente de novo em 1 minuto. Se continuar, abra o link no navegador e cole aqui o endereço da página do produto.', true);
+      })
+      .catch(function () {
+        if (navigator.onLine === false) aviso('Este aparelho está sem internet, então não deu para procurar o produto. O que fazer: conecte-se à internet e tente de novo.', true);
+        else aviso('O serviço que procura o produto não respondeu. O que fazer: tente de novo em 1 minuto. Se continuar, chame o Erick e avise que o conversor de link curto está fora do ar. Enquanto isso, abra o link no navegador e cole aqui o endereço da página do produto.', true);
+      })
+      .then(function () { ocupado = false; $('cv-go').disabled = false; });
+  }
+  function converter() {
+    out.classList.remove('on');
+    var bruto = (inp.value || '').trim();
+    var m = bruto.match(/https?:\/\/\S+/i) || bruto.match(/(?:^|\s)((?:meli\.la|mercadolivre\.com)\/\S+)/i);
+    if (!m) { aviso('Cole um link do Mercado Livre (começando com https:// ou meli.la/).', true); return; }
+    var bruto2 = m[1] && !/^https?:/i.test(m[0].trim()) ? 'https://' + m[1] : m[0];
+    var u;
+    try { u = new URL(bruto2.trim()); } catch (e) { aviso('Esse link não parece válido. Confira e cole de novo.', true); return; }
+    var host = u.hostname.toLowerCase();
+    if (!/(^|\.)(meli\.la|mercadoli(vre|bre)\.com(\.br)?)$/.test(host)) { aviso('Esse link não é do Mercado Livre. Cole um link de produto ou de lista do Mercado Livre.', true); return; }
+    if (host === 'meli.la' || host === 'mercadolivre.com' || /^\/sec\//.test(u.pathname) || /^\/social\//.test(u.pathname)) { procurar(u.toString()); return; }
+    montar(u);
     aviso('Pronto! Link convertido.');
   }
   $('cv-go').addEventListener('click', converter);
