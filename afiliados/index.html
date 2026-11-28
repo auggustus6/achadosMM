@@ -75,6 +75,21 @@ tr.det td{background:#F6F4EE;padding:0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
 .two .box{margin-top:14px}
 .more{margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;color:var(--green);cursor:pointer}
+.conv{margin-top:24px;background:var(--ink);color:var(--bg);border-radius:24px;padding:22px 24px}
+.conv h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px}
+.conv h2 b{color:var(--yellow)}
+.conv p.d{font-size:14px;opacity:.8;margin-top:4px}
+.conv .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.conv input{flex:1 1 320px;min-width:0;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.conv button{border:0;border-radius:14px;padding:14px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:var(--yellow);color:var(--ink)}
+.conv button.sec{background:#ffffff1f;color:var(--bg)}
+.conv .out{margin-top:14px;display:none;background:#ffffff12;border-radius:14px;padding:14px 16px}
+.conv .out.on{display:block}
+.conv .lnk{font-family:"JetBrains Mono",monospace;font-size:13px;word-break:break-all;color:var(--yellow)}
+.conv .acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.conv .acts a{display:inline-block;border-radius:14px;padding:12px 18px;font-weight:700;font-size:14px;text-decoration:none;background:#ffffff1f;color:var(--bg)}
+.conv .msg{margin-top:10px;font-size:13px;min-height:1em}
+.conv .msg.e{color:#FFB4A9}
 .err{margin-top:20px;padding:14px 18px;border-radius:14px;background:#B3261E14;color:var(--bad);font-size:14px}
 </style>
 </head>
@@ -90,6 +105,24 @@ tr.det td{background:#F6F4EE;padding:0}
   <p class="lead">Até <span id="ate">—</span>, os links do AchadosMM somaram <b id="lead-ganho">—</b> de ganho sobre <b id="lead-vendas">—</b> em vendas.</p>
 
   <div id="erro" class="err" hidden>Não foi possível carregar os números agora. Tente de novo em alguns minutos.</div>
+
+  <section class="conv" id="conversor">
+    <h2>Converter link em link de afiliado <b>MSI</b></h2>
+    <p class="d">Cole o link de qualquer produto ou lista do Mercado Livre e toque em Converter. O link sai com o nosso código de afiliado, pronto para mandar.</p>
+    <div class="row">
+      <input id="cv-in" type="url" inputmode="url" autocomplete="off" placeholder="Cole aqui o link do Mercado Livre">
+      <button id="cv-go" type="button">Converter</button>
+    </div>
+    <div class="msg" id="cv-msg"></div>
+    <div class="out" id="cv-out">
+      <div class="lnk" id="cv-lnk"></div>
+      <div class="acts">
+        <button id="cv-copy" type="button">Copiar link</button>
+        <a id="cv-open" href="#" target="_blank" rel="noopener">Abrir para testar</a>
+        <button id="cv-clear" type="button" class="sec">Converter outro</button>
+      </div>
+    </div>
+  </section>
 
   <section class="hero">
     <div class="lbl">Ganho acumulado · desde 01/11/2026</div>
@@ -320,6 +353,45 @@ tr.det td{background:#F6F4EE;padding:0}
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (rows) { if (!rows.length) throw new Error('vazio'); render(rows[0].dados, rows[0].atualizado_em); })
     .catch(function () { $('erro').hidden = false; });
+})();
+</script>
+<script>
+(function () {
+  var TOOL = '31942461', WORD = 'mb20261031104449248';
+  var MANTER = ['item_id', 'pdp_filters', 'variation', 'attributes'];
+  var $ = function (id) { return document.getElementById(id); };
+  var inp = $('cv-in'), out = $('cv-out'), lnk = $('cv-lnk'), msg = $('cv-msg'), abrir = $('cv-open');
+  function aviso(t, erro) { msg.textContent = t || ''; msg.className = 'msg' + (erro ? ' e' : ''); }
+  function converter() {
+    out.classList.remove('on');
+    var bruto = (inp.value || '').trim();
+    var m = bruto.match(/https?:\/\/\S+/i);
+    if (!m) { aviso('Cole um link que comece com https://', true); return; }
+    var u;
+    try { u = new URL(m[0]); } catch (e) { aviso('Esse link não parece válido. Confira e cole de novo.', true); return; }
+    var host = u.hostname.toLowerCase();
+    if (host === 'meli.la') { aviso('Esse já é um link curto de afiliado (meli.la). Para converter, abra o produto e copie o endereço completo da página.', true); return; }
+    if (!/(^|\.)mercadoli(vre|bre)\.com(\.br)?$/.test(host)) { aviso('Esse link não é do Mercado Livre. Cole um link de produto ou de lista do Mercado Livre.', true); return; }
+    if (/^\/sec\//.test(u.pathname) || host === 'mercadolivre.com') { aviso('Esse é um link curto do app. Abra no navegador e copie o endereço completo da página do produto.', true); return; }
+    var limpo = new URL(u.origin + u.pathname);
+    MANTER.forEach(function (k) { if (u.searchParams.get(k)) limpo.searchParams.set(k, u.searchParams.get(k)); });
+    limpo.searchParams.set('matt_word', WORD);
+    limpo.searchParams.set('matt_tool', TOOL);
+    var final = limpo.toString();
+    lnk.textContent = final; abrir.href = final; out.classList.add('on');
+    aviso('Pronto! Link convertido.');
+  }
+  $('cv-go').addEventListener('click', converter);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') converter(); });
+  inp.addEventListener('paste', function () { setTimeout(converter, 30); });
+  $('cv-copy').addEventListener('click', function () {
+    var t = lnk.textContent; if (!t) return;
+    var ok = function () { aviso('Link copiado. É só colar onde quiser.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { selecionar(); });
+    else selecionar();
+    function selecionar() { var r = document.createRange(); r.selectNodeContents(lnk); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) { aviso('Selecione o link e copie.', true); } }
+  });
+  $('cv-clear').addEventListener('click', function () { inp.value = ''; out.classList.remove('on'); aviso(''); inp.focus(); });
 })();
 </script>
 </body>
