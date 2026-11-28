@@ -90,6 +90,14 @@ tr.det td{background:#F6F4EE;padding:0}
 .conv .acts a{display:inline-block;border-radius:14px;padding:12px 18px;font-weight:700;font-size:14px;text-decoration:none;background:#ffffff1f;color:var(--bg)}
 .conv .msg{margin-top:10px;font-size:13px;min-height:1em}
 .conv .msg.e{color:#FFB4A9}
+.alerta{margin-top:20px;border-radius:18px;padding:16px 20px;background:#B3261E12;border:1.5px solid #B3261E55;color:var(--ink)}
+.alerta.amar{background:#FFE60033;border-color:#B38F00aa}
+.alerta h3{font-family:"Bricolage Grotesque",sans-serif;font-size:18px;font-weight:800;color:var(--bad)}
+.alerta.amar h3{color:#7A5C00}
+.alerta p{font-size:14px;margin-top:6px;line-height:1.45}
+.alerta p b{font-weight:700}
+.okline{margin-top:10px;font-size:13px;color:var(--green);font-weight:600}
+.okline::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
 .err{margin-top:20px;padding:14px 18px;border-radius:14px;background:#B3261E14;color:var(--bad);font-size:14px}
 </style>
 </head>
@@ -104,7 +112,14 @@ tr.det td{background:#F6F4EE;padding:0}
   <h1>Placar dos afiliados Mercado Livre</h1>
   <p class="lead">Até <span id="ate">—</span>, os links do AchadosMM somaram <b id="lead-ganho">—</b> de ganho sobre <b id="lead-vendas">—</b> em vendas.</p>
 
-  <div id="erro" class="err" hidden>Não foi possível carregar os números agora. Tente de novo em alguns minutos.</div>
+  <div id="erro" class="err" hidden></div>
+  <div class="alerta" id="alerta" hidden>
+    <h3 id="al-tit">—</h3>
+    <p><b>Motivo:</b> <span id="al-mot">—</span></p>
+    <p><b>O que fazer:</b> <span id="al-acao">—</span></p>
+    <p id="al-nota"></p>
+  </div>
+  <div class="okline" id="okline" hidden>Atualização automática funcionando · roda todo dia às 9h07</div>
 
   <section class="conv" id="conversor">
     <h2>Converter link em link de afiliado <b>MSI</b></h2>
@@ -349,10 +364,46 @@ tr.det td{background:#F6F4EE;padding:0}
 
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(desenhar, 150); });
 
-  fetch(SB_URL + '/rest/v1/placar_afiliados?id=eq.1&select=dados,atualizado_em', {headers: {apikey: SB_KEY, Accept: 'application/json'}})
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (rows) { if (!rows.length) throw new Error('vazio'); render(rows[0].dados, rows[0].atualizado_em); })
-    .catch(function () { $('erro').hidden = false; });
+  function quando(iso) {
+    var d = new Date(iso); if (isNaN(d)) return '—';
+    return d.toLocaleDateString('pt-BR', {timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit'}) + ' às ' +
+      d.toLocaleTimeString('pt-BR', {timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit'}).replace(':', 'h');
+  }
+  function alerta(tipo, tit, mot, acao, nota) {
+    var a = $('alerta'); a.className = 'alerta' + (tipo === 'amar' ? ' amar' : ''); a.hidden = false;
+    $('al-tit').textContent = tit; $('al-mot').textContent = mot; $('al-acao').textContent = acao; $('al-nota').textContent = nota || '';
+  }
+  function situacao(st, atualizado) {
+    st = st || {ok: true};
+    var horas = (Date.now() - new Date(atualizado).getTime()) / 36e5;
+    var ultima = 'Os números abaixo são da última leitura certa, de ' + quando(atualizado) + '.';
+    if (st.ok === false) {
+      alerta('verm', 'A atualização de ' + quando(st.tentativa_em || atualizado) + ' não deu certo',
+        st.motivo || 'A rotina não informou o motivo.',
+        st.acao || 'Chame o Erick e avise que o placar não atualizou.', ultima);
+    } else if (horas > 26) {
+      alerta('amar', 'O placar está parado desde ' + quando(atualizado),
+        'A atualização automática roda todo dia às 9h07 e não registrou nenhuma leitura nova depois disso. O mais comum é o MacBook do Erick ter ficado desligado ou o Chrome dele sem internet nesse horário.',
+        'Chame o Erick e avise que o placar dos afiliados está parado desde ' + quando(atualizado) + ' e que o Chrome do MacBook dele precisa estar ligado e com internet para a atualização rodar.',
+        'Os números abaixo continuam valendo, mas não incluem o que aconteceu depois dessa data.');
+    } else {
+      $('okline').hidden = false;
+    }
+  }
+  function falhaCarregar(motivoTec) {
+    var e = $('erro'); e.hidden = false; e.textContent = '';
+    var t = document.createElement('b'); t.textContent = 'Não foi possível carregar os números agora. ';
+    var m = document.createElement('span');
+    m.textContent = navigator.onLine === false
+      ? 'Motivo: este aparelho está sem internet. O que fazer: conecte-se à internet e recarregue a página.'
+      : 'Motivo: o banco de dados do placar não respondeu (' + motivoTec + '). O que fazer: recarregue a página em alguns minutos. Se continuar assim por mais de 1 hora, chame o Erick e avise que o placar não está abrindo.';
+    e.appendChild(t); e.appendChild(m);
+  }
+
+  fetch(SB_URL + '/rest/v1/placar_afiliados?id=eq.1&select=dados,atualizado_em,status', {headers: {apikey: SB_KEY, Accept: 'application/json'}})
+    .then(function (r) { if (!r.ok) throw new Error('erro ' + r.status); return r.json(); })
+    .then(function (rows) { if (!rows.length) throw new Error('sem dados'); render(rows[0].dados, rows[0].atualizado_em); situacao(rows[0].status, rows[0].atualizado_em); })
+    .catch(function (err) { falhaCarregar(String(err && err.message || 'sem resposta')); });
 })();
 </script>
 <script>
