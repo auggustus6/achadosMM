@@ -428,7 +428,7 @@ tr.det td{background:#F6F4EE;padding:0}
   function aviso(t, erro) { msg.textContent = t || ''; msg.className = 'msg' + (erro ? ' e' : ''); }
   function hora(iso) { var d = new Date(iso); return d.toLocaleDateString('pt-BR', {timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit'}) + ' ' + d.toLocaleTimeString('pt-BR', {timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit'}); }
   function oficial(l) { try { var u = new URL(l); return u.hostname === 'meli.la'; } catch (e) { return false; } }
-  var ESPERA = 'Pedido recebido. O link oficial é criado no Gerador de links do Mercado Livre, na conta MSI, pela rotina que roda no MacBook do Erick a cada hora, das 8h às 22h. Ele aparece aqui e na lista "Links oficiais gerados". Pode fechar a página e voltar depois.';
+  var ESPERA = 'Pedido recebido e na fila. O link oficial (meli.la) é criado no Gerador de links do Mercado Livre, na conta MSI, no Chrome do Erick. A geração ainda não é automática. O que fazer: avise o Erick que tem link na fila do placar. Quando o link ficar pronto, ele aparece aqui e na lista "Links oficiais gerados". Não divulgue nenhum outro link no lugar.';
 
   function mostrar(r) {
     out.classList.remove('on');
