@@ -98,6 +98,11 @@ tr.det td{background:#F6F4EE;padding:0}
 .alerta p b{font-weight:700}
 .okline{margin-top:10px;font-size:13px;color:var(--green);font-weight:600}
 .okline::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
+.lg-st{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.lg-st.ok{background:#0C6A3918;color:var(--green)}.lg-st.pend{background:#FFE60055;color:#7A5C00}.lg-st.err{background:#B3261E14;color:var(--bad)}
+.lg-link{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--green);word-break:break-all}
+.lg-acts{grid-column:1/3;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.lg-acts button,.lg-acts a{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;color:var(--green);cursor:pointer;text-decoration:none}
 .err{margin-top:20px;padding:14px 18px;border-radius:14px;background:#B3261E14;color:var(--bad);font-size:14px}
 </style>
 </head>
@@ -122,11 +127,11 @@ tr.det td{background:#F6F4EE;padding:0}
   <div class="okline" id="okline" hidden>Atualização automática funcionando · roda todo dia às 9h07</div>
 
   <section class="conv" id="conversor">
-    <h2>Converter link em link de afiliado <b>MSI</b> · pausado</h2>
-    <p class="d">Cole o link de qualquer produto ou lista do Mercado Livre, inclusive link curto (meli.la ou do app), e toque em Converter. O link sai com o nosso código de afiliado, pronto para mandar.</p>
+    <h2>Gerar link de afiliado <b>MSI</b> oficial</h2>
+    <p class="d">Cole o link de qualquer produto do Mercado Livre (pode ser link curto, meli.la ou do app) e toque em Gerar. O link oficial meli.la é criado no Gerador de links do Mercado Livre, na conta de afiliado MSI, e aparece aqui.</p>
     <div class="row">
       <input id="cv-in" type="url" inputmode="url" autocomplete="off" placeholder="Cole aqui o link do Mercado Livre">
-      <button id="cv-go" type="button">Converter</button>
+      <button id="cv-go" type="button">Gerar link</button>
     </div>
     <div class="msg" id="cv-msg"></div>
     <div class="out" id="cv-out">
@@ -134,9 +139,15 @@ tr.det td{background:#F6F4EE;padding:0}
       <div class="acts">
         <button id="cv-copy" type="button">Copiar link</button>
         <a id="cv-open" href="#" target="_blank" rel="noopener">Abrir para testar</a>
-        <button id="cv-clear" type="button" class="sec">Converter outro</button>
+        <button id="cv-clear" type="button" class="sec">Gerar outro</button>
       </div>
     </div>
+  </section>
+
+  <section class="box" id="links-gerados">
+    <h2>Links oficiais gerados</h2>
+    <p class="note">Os últimos pedidos do time. Só aparecem aqui links meli.la criados no Gerador do Mercado Livre, na conta MSI.</p>
+    <ol class="rank" id="lg-lista"></ol>
   </section>
 
   <section class="hero">
@@ -408,68 +419,113 @@ tr.det td{background:#F6F4EE;padding:0}
 </script>
 <script>
 (function () {
-  var TOOL = '31942461', WORD = 'mb20261031104449248';
-  var MANTER = ['item_id', 'pdp_filters', 'variation', 'attributes'];
-  var $ = function (id) { return document.getElementById(id); };
-  var inp = $('cv-in'), out = $('cv-out'), lnk = $('cv-lnk'), msg = $('cv-msg'), abrir = $('cv-open');
-  function aviso(t, erro) { msg.textContent = t || ''; msg.className = 'msg' + (erro ? ' e' : ''); }
-  var RESOLVER = 'https://gltxisnlyclsabtuhtjv.supabase.co/functions/v1/resolver-link';
+  var SB = 'https://gltxisnlyclsabtuhtjv.supabase.co';
   var CHAVE = 'sb_publishable_b3aJ012Vei4qeVbwjvAnPQ_AuKgzCHA';
-  var ocupado = false;
-  function montar(u) {
-    var limpo = new URL(u.origin + u.pathname);
-    MANTER.forEach(function (k) { if (u.searchParams.get(k)) limpo.searchParams.set(k, u.searchParams.get(k)); });
-    limpo.searchParams.set('matt_word', WORD);
-    limpo.searchParams.set('matt_tool', TOOL);
-    var final = limpo.toString();
-    lnk.textContent = final; abrir.href = final; out.classList.add('on');
-  }
-  function procurar(curto) {
-    if (ocupado) return;
-    ocupado = true; $('cv-go').disabled = true;
-    aviso('Abrindo o link curto e procurando o produto…');
-    fetch(RESOLVER, {method: 'POST', headers: {'content-type': 'application/json', apikey: CHAVE}, body: JSON.stringify({url: curto})})
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j && j.ok && j.produto) { montar(new URL(j.produto)); aviso('Pronto! Achamos o produto e o link já está com o nosso código de afiliado.'); return; }
-        var e = j && j.erro;
-        if (e === 'produto_nao_encontrado') aviso('Abrimos o link, mas ele não leva a um produto (pode ser uma loja, um perfil ou uma lista). O que fazer: abra o link no navegador, entre na página do produto e cole aqui o endereço dela.', true);
-        else if (e === 'saiu_do_mercado_livre' || e === 'nao_e_mercado_livre') aviso('Esse link leva para fora do Mercado Livre, então não dá para converter. Cole um link do Mercado Livre.', true);
-        else aviso('Não conseguimos abrir esse link agora: o Mercado Livre não respondeu. O que fazer: tente de novo em 1 minuto. Se continuar, abra o link no navegador e cole aqui o endereço da página do produto.', true);
-      })
-      .catch(function () {
-        if (navigator.onLine === false) aviso('Este aparelho está sem internet, então não deu para procurar o produto. O que fazer: conecte-se à internet e tente de novo.', true);
-        else aviso('O serviço que procura o produto não respondeu. O que fazer: tente de novo em 1 minuto. Se continuar, chame o Erick e avise que o conversor de link curto está fora do ar. Enquanto isso, abra o link no navegador e cole aqui o endereço da página do produto.', true);
-      })
-      .then(function () { ocupado = false; $('cv-go').disabled = false; });
-  }
-  var PAUSADO = true;
-  function converter() {
+  var H = {apikey: CHAVE, 'content-type': 'application/json', Accept: 'application/json'};
+  var $ = function (id) { return document.getElementById(id); };
+  var inp = $('cv-in'), out = $('cv-out'), lnk = $('cv-lnk'), msg = $('cv-msg'), abrir = $('cv-open'), go = $('cv-go');
+  var atual = null, timer = null;
+  function aviso(t, erro) { msg.textContent = t || ''; msg.className = 'msg' + (erro ? ' e' : ''); }
+  function hora(iso) { var d = new Date(iso); return d.toLocaleDateString('pt-BR', {timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit'}) + ' ' + d.toLocaleTimeString('pt-BR', {timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit'}); }
+  function oficial(l) { try { var u = new URL(l); return u.hostname === 'meli.la'; } catch (e) { return false; } }
+  var ESPERA = 'Pedido recebido. O link oficial é criado no Gerador de links do Mercado Livre, na conta MSI, pela rotina que roda no MacBook do Erick a cada hora, das 8h às 22h. Ele aparece aqui e na lista "Links oficiais gerados". Pode fechar a página e voltar depois.';
+
+  function mostrar(r) {
     out.classList.remove('on');
-    if (PAUSADO) { aviso('Conversor pausado. Ainda não está confirmado que o Mercado Livre paga comissão para o link gerado aqui. Não divulgue links deste conversor. Por enquanto, gere o link pelo Gerador de links do Mercado Livre (Central de afiliados > Gerador de links), logado na conta MSI, ou peça ao Erick.', true); return; }
+    if (r.status === 'pronto' && oficial(r.link_afiliado)) {
+      lnk.textContent = r.link_afiliado; abrir.href = r.link_afiliado; out.classList.add('on');
+      aviso('Pronto! Link oficial gerado no Gerador do Mercado Livre' + (r.produto ? ' para: ' + r.produto : '') + '.');
+      return true;
+    }
+    if (r.status === 'erro') { aviso('Não deu para gerar este link. Motivo: ' + (r.motivo || 'não informado') + ' O que fazer: ' + (r.acao || 'chame o Erick.'), true); return true; }
+    if (r.motivo) { aviso('O pedido está na fila, mas a última tentativa de gerar não rodou. Motivo: ' + r.motivo + ' O que fazer: ' + (r.acao || 'chame o Erick.'), true); return false; }
+    aviso(ESPERA); return false;
+  }
+  function acompanhar(id) {
+    clearInterval(timer);
+    var olhar = function () {
+      fetch(SB + '/rest/v1/links_pedidos?id=eq.' + encodeURIComponent(id) + '&select=status,link_afiliado,produto,motivo,acao', {headers: H})
+        .then(function (r) { return r.json(); })
+        .then(function (rows) { if (rows && rows[0] && mostrar(rows[0])) { clearInterval(timer); carregarLista(); } })
+        .catch(function () {});
+    };
+    olhar(); timer = setInterval(olhar, 30000);
+  }
+  function pedir(url, produto) {
+    fetch(SB + '/rest/v1/rpc/pedir_link', {method: 'POST', headers: H, body: JSON.stringify({p_url: url, p_url_produto: produto || null})})
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.message) || ('erro ' + r.status)); return j; }); })
+      .then(function (id) { atual = id; acompanhar(id); carregarLista(); })
+      .catch(function (e) {
+        var m = String(e && e.message || '');
+        if (m.indexOf('nao_e_mercado_livre') >= 0) aviso('Esse link não é do Mercado Livre. Cole um link de produto do Mercado Livre.', true);
+        else if (m.indexOf('muitos_pedidos') >= 0) aviso('Muitos pedidos na última hora. O que fazer: espere a fila andar e tente de novo daqui a pouco.', true);
+        else if (navigator.onLine === false) aviso('Este aparelho está sem internet, então o pedido não foi enviado. O que fazer: conecte-se e toque em Gerar link de novo.', true);
+        else aviso('O pedido não foi registrado: o banco de dados do placar não respondeu. O que fazer: tente de novo em 1 minuto. Se continuar, chame o Erick e avise que a fila de links do placar está fora do ar.', true);
+      })
+      .then(function () { go.disabled = false; });
+  }
+  function gerar() {
+    out.classList.remove('on');
     var bruto = (inp.value || '').trim();
     var m = bruto.match(/https?:\/\/\S+/i) || bruto.match(/(?:^|\s)((?:meli\.la|mercadolivre\.com)\/\S+)/i);
     if (!m) { aviso('Cole um link do Mercado Livre (começando com https:// ou meli.la/).', true); return; }
-    var bruto2 = m[1] && !/^https?:/i.test(m[0].trim()) ? 'https://' + m[1] : m[0];
-    var u;
-    try { u = new URL(bruto2.trim()); } catch (e) { aviso('Esse link não parece válido. Confira e cole de novo.', true); return; }
-    var host = u.hostname.toLowerCase();
-    if (!/(^|\.)(meli\.la|mercadoli(vre|bre)\.com(\.br)?)$/.test(host)) { aviso('Esse link não é do Mercado Livre. Cole um link de produto ou de lista do Mercado Livre.', true); return; }
-    if (host === 'meli.la' || host === 'mercadolivre.com' || /^\/sec\//.test(u.pathname) || /^\/social\//.test(u.pathname)) { procurar(u.toString()); return; }
-    montar(u);
-    aviso('Pronto! Link convertido.');
+    var url = m[1] && !/^https?:/i.test(m[0].trim()) ? 'https://' + m[1] : m[0];
+    var u; try { u = new URL(url.trim()); } catch (e) { aviso('Esse link não parece válido. Confira e cole de novo.', true); return; }
+    if (!/(^|\.)(meli\.la|mercadolivre\.com(\.br)?)$/i.test(u.hostname)) { aviso('Esse link não é do Mercado Livre. Cole um link de produto do Mercado Livre.', true); return; }
+    go.disabled = true; aviso('Registrando o pedido…');
+    var curto = /^(meli\.la|mercadolivre\.com)$/i.test(u.hostname) || /^\/(sec|social)\//.test(u.pathname);
+    if (!curto) { pedir(u.toString(), u.origin + u.pathname + u.search); return; }
+    fetch(SB + '/functions/v1/resolver-link', {method: 'POST', headers: H, body: JSON.stringify({url: u.toString()})})
+      .then(function (r) { return r.json(); })
+      .then(function (j) { pedir(u.toString(), j && j.ok ? j.produto : null); })
+      .catch(function () { pedir(u.toString(), null); });
   }
-  $('cv-go').addEventListener('click', converter);
-  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') converter(); });
-  inp.addEventListener('paste', function () { setTimeout(converter, 30); });
+
+  function carregarLista() {
+    fetch(SB + '/rest/v1/links_pedidos?select=id,status,link_afiliado,produto,url_produto,url_original,motivo,acao,criado_em&order=criado_em.desc&limit=20', {headers: H})
+      .then(function (r) { return r.json(); })
+      .then(function (rows) {
+        var ol = $('lg-lista'); ol.textContent = '';
+        if (!rows.length) { var li0 = document.createElement('li'); li0.className = 'meta'; li0.textContent = 'Nenhum pedido ainda.'; ol.appendChild(li0); return; }
+        rows.forEach(function (r) {
+          var li = document.createElement('li');
+          var nm = document.createElement('div'); nm.className = 'nm';
+          var nome = r.produto || (r.url_produto || r.url_original || '').replace(/^https?:\/\//, '').slice(0, 80);
+          nm.textContent = nome;
+          var st = document.createElement('span');
+          var ok = r.status === 'pronto' && oficial(r.link_afiliado);
+          st.className = 'lg-st ' + (ok ? 'ok' : r.status === 'erro' ? 'err' : 'pend');
+          st.textContent = ok ? 'Pronto' : r.status === 'erro' ? 'Não gerado' : 'Na fila';
+          var mt = document.createElement('div'); mt.className = 'meta';
+          mt.textContent = 'Pedido em ' + hora(r.criado_em) + (r.motivo && !ok ? ' · ' + r.motivo + ' ' + (r.acao || '') : '');
+          li.appendChild(nm); li.appendChild(st); li.appendChild(mt);
+          if (ok) {
+            var acts = document.createElement('div'); acts.className = 'lg-acts';
+            var l = document.createElement('span'); l.className = 'lg-link'; l.textContent = r.link_afiliado;
+            var cp = document.createElement('button'); cp.type = 'button'; cp.textContent = 'Copiar';
+            cp.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(r.link_afiliado) : Promise.reject()).then(function () { cp.textContent = 'Copiado!'; }, function () { cp.textContent = 'Copie o link ao lado'; }); };
+            var ab = document.createElement('a'); ab.href = r.link_afiliado; ab.target = '_blank'; ab.rel = 'noopener'; ab.textContent = 'Abrir';
+            acts.appendChild(l); acts.appendChild(cp); acts.appendChild(ab); li.appendChild(acts);
+          }
+          ol.appendChild(li);
+        });
+      })
+      .catch(function () {
+        var ol = $('lg-lista'); ol.textContent = '';
+        var li = document.createElement('li'); li.className = 'meta';
+        li.textContent = 'Não foi possível carregar a lista agora. O que fazer: recarregue a página em alguns minutos; se continuar, chame o Erick.';
+        ol.appendChild(li);
+      });
+  }
+
+  go.addEventListener('click', gerar);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') gerar(); });
   $('cv-copy').addEventListener('click', function () {
     var t = lnk.textContent; if (!t) return;
-    var ok = function () { aviso('Link copiado. É só colar onde quiser.'); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { selecionar(); });
-    else selecionar();
-    function selecionar() { var r = document.createRange(); r.selectNodeContents(lnk); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) { aviso('Selecione o link e copie.', true); } }
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { aviso('Link oficial copiado. É só colar onde quiser.'); }, function () { aviso('Selecione o link e copie.', true); });
   });
-  $('cv-clear').addEventListener('click', function () { inp.value = ''; out.classList.remove('on'); aviso(''); inp.focus(); });
+  $('cv-clear').addEventListener('click', function () { inp.value = ''; out.classList.remove('on'); aviso(''); clearInterval(timer); inp.focus(); });
+  carregarLista(); setInterval(carregarLista, 60000);
 })();
 </script>
 </body>
