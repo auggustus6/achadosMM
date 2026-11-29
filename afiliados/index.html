@@ -99,7 +99,16 @@ tr.det td{background:#F6F4EE;padding:0}
 .okline{margin-top:10px;font-size:13px;color:var(--green);font-weight:600}
 .okline::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
 .lg-st{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}
-.lg-st.ok{background:#0C6A3918;color:var(--green)}.lg-st.pend{background:#FFE60055;color:#7A5C00}.lg-st.err{background:#B3261E14;color:var(--bad)}
+.lg-st.ok{background:#0C6A3918;color:var(--green)}.lg-st.pend{background:#FFE60055;color:#7A5C00}.lg-st.conv .passos{margin:12px 0 0;padding-left:22px;font-size:13.5px;opacity:.9;line-height:1.55}
+.conv .passos li{margin:2px 0}
+.conv .passos b{color:var(--yellow)}
+.conv .urg{margin-top:10px;display:inline-block;background:var(--yellow);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.conv .d b{color:var(--yellow)}
+#links-gerados .rank li{align-items:center}
+#links-gerados .nm{font-size:15px}
+#links-gerados .lg-acts{align-items:center}
+#links-gerados .lg-link{flex:1 1 220px}
+.err{background:#B3261E14;color:var(--bad)}
 .lg-link{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--green);word-break:break-all}
 .lg-acts{grid-column:1/3;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .lg-acts button,.lg-acts a{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;color:var(--green);cursor:pointer;text-decoration:none}
@@ -128,7 +137,13 @@ tr.det td{background:#F6F4EE;padding:0}
 
   <section class="conv" id="conversor">
     <h2>Gerar link de afiliado <b>MSI</b> oficial</h2>
-    <p class="d">Cole o link de qualquer produto do Mercado Livre (pode ser link curto, meli.la ou do app) e toque em Gerar. O link oficial meli.la é criado no Gerador de links do Mercado Livre, na conta de afiliado MSI, e aparece aqui.</p>
+    <p class="d">Cole o link de qualquer produto do Mercado Livre (pode ser link curto, meli.la ou do app) e toque em <b>Gerar link</b>. O pedido entra na fila e o link oficial meli.la é criado no Gerador de links do Mercado Livre, na conta de afiliado MSI, o mais rápido possível.</p>
+    <ol class="passos">
+      <li><b>Cole</b> o link do produto e toque em Gerar link.</li>
+      <li><b>Aguarde</b>: o pedido fica "Na fila" até o link oficial ficar pronto.</li>
+      <li><b>Copie</b> o link meli.la na lista abaixo e divulgue. Nunca divulgue outro link no lugar.</li>
+    </ol>
+    <p class="urg">Precisa do link <b>hoje</b>? Peça direto ao Erick.</p>
     <div class="row">
       <input id="cv-in" type="url" inputmode="url" autocomplete="off" placeholder="Cole aqui o link do Mercado Livre">
       <button id="cv-go" type="button">Gerar link</button>
@@ -428,7 +443,7 @@ tr.det td{background:#F6F4EE;padding:0}
   function aviso(t, erro) { msg.textContent = t || ''; msg.className = 'msg' + (erro ? ' e' : ''); }
   function hora(iso) { var d = new Date(iso); return d.toLocaleDateString('pt-BR', {timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit'}) + ' ' + d.toLocaleTimeString('pt-BR', {timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit'}); }
   function oficial(l) { try { var u = new URL(l); return u.hostname === 'meli.la'; } catch (e) { return false; } }
-  var ESPERA = 'Pedido recebido e na fila. O link oficial (meli.la) é criado no Gerador de links do Mercado Livre, na conta MSI, no Chrome do Erick. A geração ainda não é automática. O que fazer: avise o Erick que tem link na fila do placar. Quando o link ficar pronto, ele aparece aqui e na lista "Links oficiais gerados". Não divulgue nenhum outro link no lugar.';
+  var ESPERA = 'Pedido recebido e colocado na fila. O link oficial (meli.la) é criado no Gerador de links do Mercado Livre, na conta MSI, o mais rápido possível, e aparece aqui e na lista "Links oficiais gerados". Se precisar do link hoje, peça direto ao Erick. Não divulgue nenhum outro link no lugar.';
 
   function mostrar(r) {
     out.classList.remove('on');
