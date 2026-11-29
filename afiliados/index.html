@@ -122,7 +122,7 @@ tr.det td{background:#F6F4EE;padding:0}
   <div class="okline" id="okline" hidden>Atualização automática funcionando · roda todo dia às 9h07</div>
 
   <section class="conv" id="conversor">
-    <h2>Converter link em link de afiliado <b>MSI</b></h2>
+    <h2>Converter link em link de afiliado <b>MSI</b> · pausado</h2>
     <p class="d">Cole o link de qualquer produto ou lista do Mercado Livre, inclusive link curto (meli.la ou do app), e toque em Converter. O link sai com o nosso código de afiliado, pronto para mandar.</p>
     <div class="row">
       <input id="cv-in" type="url" inputmode="url" autocomplete="off" placeholder="Cole aqui o link do Mercado Livre">
@@ -443,8 +443,10 @@ tr.det td{background:#F6F4EE;padding:0}
       })
       .then(function () { ocupado = false; $('cv-go').disabled = false; });
   }
+  var PAUSADO = true;
   function converter() {
     out.classList.remove('on');
+    if (PAUSADO) { aviso('Conversor pausado. Ainda não está confirmado que o Mercado Livre paga comissão para o link gerado aqui. Não divulgue links deste conversor. Por enquanto, gere o link pelo Gerador de links do Mercado Livre (Central de afiliados > Gerador de links), logado na conta MSI, ou peça ao Erick.', true); return; }
     var bruto = (inp.value || '').trim();
     var m = bruto.match(/https?:\/\/\S+/i) || bruto.match(/(?:^|\s)((?:meli\.la|mercadolivre\.com)\/\S+)/i);
     if (!m) { aviso('Cole um link do Mercado Livre (começando com https:// ou meli.la/).', true); return; }
