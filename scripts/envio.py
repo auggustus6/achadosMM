@@ -9,11 +9,13 @@ Uso:
   Só escolhe item com preço conferido há no máximo 2 dias (--max-dias-preco); sem isso, "NENHUM".
 
 Regras (decisão do Erick em 23/11: nada de repetir produto):
-  - candidatos: ativo, link meli.la, imagem, ciclo Quinzenal/Mensal/Bimestral/Trimestral;
+  - candidatos: ativo, link meli.la, imagem, ciclo Quinzenal/Mensal/Bimestral/Trimestral,
+    ou ACHADO sem ciclo com 25% ou mais de desconto e +100 vendidos (Erick em 01/12: "pega coisa mais legal");
   - fora: o mesmo produto (id ou título) enviado nos últimos 30 dias; mesmo tipo ou mesma família (1ª palavra do título: luva, bobina, etiqueta,
     saco...) enviados nos últimos 7 dias, e categoria já enviada hoje;
-  - ordem: preço conferido hoje > preço de até 7 dias (mais recente) > sem preço; depois quantidade
-    no título (o post mostra quanto sai cada unidade); ciclo mais curto; maior desconto; mais vendidos.
+  - ordem: preço conferido hoje > preço de até 7 dias > sem preço; depois faixa de desconto
+    (30%+, 15%+, algum, nenhum); item de R$ 20 ou mais antes dos baratinhos; maior desconto; mais vendidos;
+    quantidade no título; ciclo mais curto.
 """
 import argparse, datetime as dt, json, re, sys, unicodedata
 
@@ -33,6 +35,11 @@ def familia(titulo):
         if w not in PARAR and not w.isdigit() and len(w) > 2:
             return w
     return ''
+
+
+def _desc(o):
+    p, de = o.get('preco'), o.get('precoDe')
+    return 1 - p / de if p and de and de > p else 0
 
 
 def ler_ofertas(caminho):
@@ -57,7 +64,11 @@ def escolher(ofertas, enviados, hoje, dias_familia=7, max_dias_preco=None):
     for o in ofertas:
         if o.get('ativo') is False or not str(o.get('link', '')).startswith('https://meli.la/') or not o.get('imagem'):
             continue
-        if o.get('ciclo') not in CICLOS or o.get('id') in ids or norm(o.get('titulo')) in titulos or o.get('tipo') in tipos:
+        if o.get('id') in ids or norm(o.get('titulo')) in titulos or o.get('tipo') in tipos:
+            continue
+        # Erick em 01/12: "pega coisa mais legal". Além da recompra, entra o ACHADO: item sem ciclo
+        # (equipamento, utensílio) com desconto de 25% ou mais e +100 vendidos.
+        if o.get('ciclo') not in CICLOS and not (_desc(o) >= 0.25 and (o.get('vendidosNum') or 0) >= 100):
             continue
         if familia(o.get('titulo')) in fams or o.get('categoria') in cats_hoje:
             continue
@@ -77,8 +88,13 @@ def escolher(ofertas, enviados, hoje, dias_familia=7, max_dias_preco=None):
             dias = 99
         grupo = 0 if dias == 0 else (1 if 0 < dias <= 7 else 2)
         tem_qtd = 0 if separa_qtd(o.get('titulo') or '')[1] else 1
-        desc = 1 - o['preco'] / o['precoDe'] if o.get('preco') and o.get('precoDe') and o['precoDe'] > o['preco'] else 0
-        return (grupo, dias if grupo == 1 else 0, tem_qtd, CICLOS.index(o['ciclo']), -desc, -(o.get('vendidosNum') or 0))
+        desc = _desc(o)
+        # Erick em 01/12: chega de post sem graça (copo, filtro de papel, sem desconto).
+        # Primeiro o desconto (faixas), depois item de valor (R$ 20 ou mais), depois mais vendidos.
+        faixa = 0 if desc >= 0.30 else (1 if desc >= 0.15 else (2 if desc > 0 else 3))
+        barato_demais = 1 if (o.get('preco') or 0) < 20 else 0
+        ciclo = CICLOS.index(o['ciclo']) if o.get('ciclo') in CICLOS else len(CICLOS)
+        return (grupo, faixa, barato_demais, -desc, -(o.get('vendidosNum') or 0), tem_qtd, ciclo, dias)
     cand.sort(key=chave)
     if not cand and dias_familia > 4:
         return escolher(ofertas, enviados, hoje, 4, max_dias_preco)
