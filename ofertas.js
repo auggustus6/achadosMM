@@ -1,6 +1,6 @@
 /* AchadosMM: base de ofertas. Gerado pela Curadoria AchadosMM (scripts/curadoria.py). Não editar à mão: o objeto abaixo é JSON puro. */
 window.ACHADOS = {
-  "atualizadoEm": "2026-12-03",
+  "atualizadoEm": "2026-12-04",
   "grupoUrl": "https://chat.whatsapp.com/ED2lVVSjJfKFyvl9zoFuoP",
   "whatsappPedidos": "",
   "categorias": [
@@ -13683,7 +13683,7 @@ window.ACHADOS = {
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_981697-MLA99446675498_112025-O.webp",
       "adicionadoEm": "2026-12-01",
       "vistoEm": "2026-12-01",
-      "ativo": true
+      "ativo": false
     },
     {
       "id": "cafe-em-po-3-coracoes-tradicional-torrad",
@@ -13706,7 +13706,7 @@ window.ACHADOS = {
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_627918-MLA99447754742_112025-O.webp",
       "adicionadoEm": "2026-12-01",
       "vistoEm": "2026-12-01",
-      "ativo": true
+      "ativo": false
     },
     {
       "id": "filtro-de-papel-para-cafe-melitta-103-ki",
@@ -13729,7 +13729,7 @@ window.ACHADOS = {
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_952337-MLB89833592183_082025-O-kit-6-caixa-filtro-de-papel-cafe-melitta-103-com-30-un.webp",
       "adicionadoEm": "2026-12-01",
       "vistoEm": "2026-12-01",
-      "ativo": true
+      "ativo": false
     },
     {
       "id": "limpador-desengordurante-veja-desengordu",
