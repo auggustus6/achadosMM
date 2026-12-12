@@ -1,6 +1,6 @@
 /* AchadosMM: base de ofertas. Gerado pela Curadoria AchadosMM (scripts/curadoria.py). Não editar à mão: o objeto abaixo é JSON puro. */
 window.ACHADOS = {
-  "atualizadoEm": "2026-12-09",
+  "atualizadoEm": "2026-12-12",
   "grupoUrl": "https://chat.whatsapp.com/ED2lVVSjJfKFyvl9zoFuoP",
   "whatsappPedidos": "",
   "categorias": [
@@ -271,11 +271,11 @@ window.ACHADOS = {
       "vendidosNum": 50000,
       "porQueVale": "EPI de uso diário na pesagem e na manipulação, caixa com 100",
       "seloTecnico": false,
-      "full": false,
+      "full": true,
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_645527-MLA118299459475_092026-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true,
       "tipo": "luva",
       "ciclo": "Quinzenal",
@@ -2008,7 +2008,7 @@ window.ACHADOS = {
       "categoria": "laboratorio",
       "loja": "Mercado Livre",
       "link": "https://meli.la/2jjYczx",
-      "preco": 38.31,
+      "preco": 38.7,
       "precoDe": 78.9,
       "vendidos": "+25 vendidos",
       "vendidosNum": 25,
@@ -2021,7 +2021,7 @@ window.ACHADOS = {
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_778752-MLB76816425187_062024-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -2362,11 +2362,11 @@ window.ACHADOS = {
       "ciclo": "Mensal",
       "mlb": "4188050299",
       "seloTecnico": false,
-      "full": false,
+      "full": true,
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_946593-MLA102193149015_122025-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -2527,7 +2527,7 @@ window.ACHADOS = {
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_861213-MLA51133289797_082022-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -2550,7 +2550,7 @@ window.ACHADOS = {
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_900751-MLB43988061264_112020-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -2734,7 +2734,7 @@ window.ACHADOS = {
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_786797-MLB111744590541_052026-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -2928,7 +2928,7 @@ window.ACHADOS = {
       "categoria": "epi",
       "loja": "Mercado Livre",
       "link": "https://meli.la/2KiehFh",
-      "preco": 25.9,
+      "preco": 27.26,
       "precoDe": 69.9,
       "vendidos": "+100 mil vendidos",
       "vendidosNum": 100000,
@@ -2937,11 +2937,11 @@ window.ACHADOS = {
       "ciclo": "Quinzenal",
       "mlb": "5323487140",
       "seloTecnico": false,
-      "full": true,
+      "full": false,
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_648216-MLA118908523407_102026-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -2987,7 +2987,7 @@ window.ACHADOS = {
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_880069-MLA85564852100_062025-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -3010,7 +3010,7 @@ window.ACHADOS = {
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_615606-MLB108594616313_032026-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -3033,7 +3033,7 @@ window.ACHADOS = {
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_771299-MLB115024130499_072026-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -3052,11 +3052,11 @@ window.ACHADOS = {
       "ciclo": "Mensal",
       "mlb": "6428116704",
       "seloTecnico": false,
-      "full": false,
+      "full": true,
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_873948-MLB107630803782_032026-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -3102,7 +3102,7 @@ window.ACHADOS = {
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_662706-MLB112686192059_062026-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -3148,7 +3148,7 @@ window.ACHADOS = {
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_853224-MLA115143800326_082026-F.jpg",
       "adicionadoEm": "2026-12-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -3159,7 +3159,7 @@ window.ACHADOS = {
       "loja": "Mercado Livre",
       "link": "https://meli.la/2rKdoNN",
       "preco": 17.99,
-      "precoDe": null,
+      "precoDe": 19.99,
       "vendidos": "+250 mil vendidos",
       "vendidosNum": 250000,
       "porQueVale": "Desinfecção de pisos, ralos e banheiros na rotina de limpeza da farmácia",
@@ -3167,11 +3167,11 @@ window.ACHADOS = {
       "ciclo": "Mensal",
       "mlb": "3795381493",
       "seloTecnico": false,
-      "full": false,
+      "full": true,
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_950605-MLA99927683925_112025-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -3884,7 +3884,7 @@ window.ACHADOS = {
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_942386-MLA115909986562_092026-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -3930,7 +3930,7 @@ window.ACHADOS = {
       "freteGratis": true,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_602230-MLA89303559700_082025-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -4469,7 +4469,7 @@ window.ACHADOS = {
       "categoria": "escritorio",
       "loja": "Mercado Livre",
       "link": "https://meli.la/2W9RbK6",
-      "preco": 288.06,
+      "preco": 291.19,
       "precoDe": 359.9,
       "vendidos": "+10 mil vendidos",
       "vendidosNum": 10000,
@@ -4482,7 +4482,7 @@ window.ACHADOS = {
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_845127-MLB110657281477_042026-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-08",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -4551,7 +4551,7 @@ window.ACHADOS = {
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_675299-MLA99449466276_112025-F.jpg",
       "adicionadoEm": "2026-11-01",
-      "vistoEm": "2026-12-08",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -11438,7 +11438,7 @@ window.ACHADOS = {
       "categoria": "expedicao",
       "loja": "Mercado Livre",
       "link": "https://meli.la/21uXuqd",
-      "preco": null,
+      "preco": 64.9,
       "precoDe": null,
       "vendidos": "+1 mil vendidos",
       "vendidosNum": 1000,
@@ -11447,11 +11447,11 @@ window.ACHADOS = {
       "ciclo": "Mensal",
       "mlb": "4677213345",
       "seloTecnico": false,
-      "full": false,
+      "full": true,
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_655392-MLB113565613485_062026-F.jpg",
       "adicionadoEm": "2026-11-09",
-      "vistoEm": "2026-11-24",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -11497,7 +11497,7 @@ window.ACHADOS = {
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_879495-MLB116364528429_082026-F.jpg",
       "adicionadoEm": "2026-11-09",
-      "vistoEm": "2026-12-08",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -12026,7 +12026,7 @@ window.ACHADOS = {
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_793144-MLB79867883160_102024-F.jpg",
       "adicionadoEm": "2026-11-12",
-      "vistoEm": "2026-12-08",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -12118,7 +12118,7 @@ window.ACHADOS = {
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_642691-MLA100098857145_122025-F.jpg",
       "adicionadoEm": "2026-11-12",
-      "vistoEm": "2026-12-08",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -12128,7 +12128,7 @@ window.ACHADOS = {
       "categoria": "expedicao",
       "loja": "Mercado Livre",
       "link": "https://meli.la/1bh3Rcn",
-      "preco": null,
+      "preco": 21.21,
       "precoDe": null,
       "vendidos": "+10 mil vendidos",
       "vendidosNum": 10000,
@@ -12137,11 +12137,11 @@ window.ACHADOS = {
       "ciclo": "Mensal",
       "mlb": "4046226251",
       "seloTecnico": false,
-      "full": false,
+      "full": true,
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_971126-MLA100078709415_122025-F.jpg",
       "adicionadoEm": "2026-11-12",
-      "vistoEm": "2026-11-24",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -13600,8 +13600,8 @@ window.ACHADOS = {
       "categoria": "etiquetagem",
       "loja": "Mercado Livre",
       "link": "https://meli.la/2JHCyCw",
-      "preco": null,
-      "precoDe": null,
+      "preco": 71.88,
+      "precoDe": 78.99,
       "vendidos": "+5 mil vendidos",
       "vendidosNum": 5000,
       "porQueVale": "Refil de fita para a impressora de etiquetas couchê (Zebra, Argox, Elgin)",
@@ -13609,11 +13609,11 @@ window.ACHADOS = {
       "ciclo": "Mensal",
       "mlb": "3647634313",
       "seloTecnico": false,
-      "full": false,
+      "full": true,
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_607755-MLB92254773096_092025-F.jpg",
       "adicionadoEm": "2026-12-01",
-      "vistoEm": "2026-12-01",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -13705,7 +13705,7 @@ window.ACHADOS = {
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_627918-MLA99447754742_112025-O.webp",
       "adicionadoEm": "2026-12-01",
-      "vistoEm": "2026-12-09",
+      "vistoEm": "2026-12-12",
       "ativo": true
     },
     {
@@ -13715,8 +13715,8 @@ window.ACHADOS = {
       "categoria": "copa",
       "loja": "Mercado Livre",
       "link": "https://meli.la/1xZnbP3",
-      "preco": 23.53,
-      "precoDe": 28.4,
+      "preco": null,
+      "precoDe": null,
       "vendidos": "+10 mil vendidos",
       "vendidosNum": 10000,
       "porQueVale": "Seis caixas de filtro 103 para o café coado da copa, cada caixa sai bem mais barata",
@@ -13724,7 +13724,7 @@ window.ACHADOS = {
       "ciclo": "Mensal",
       "mlb": "5567383808",
       "seloTecnico": false,
-      "full": true,
+      "full": false,
       "freteGratis": false,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_953495-MLA117461559583_092026-O.webp",
       "adicionadoEm": "2026-12-01",
